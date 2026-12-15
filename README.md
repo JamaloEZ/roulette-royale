@@ -1,5 +1,7 @@
 # Roulette Royale — European Roulette
 
+> **Play the live web version:** https://jamaloez.github.io/roulette-royale/
+
 A classy retro casino experience: a fully playable **European (single-zero) roulette** game wrapped as both a web app and a native desktop application built with **Tauri v2**.
 
 ![stack](https://img.shields.io/badge/React-19-61DAFB?logo=react)
