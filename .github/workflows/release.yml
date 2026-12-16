@@ -2,8 +2,6 @@ name: Build Linux App
 
 on:
   push:
-    branches:
-      - test # Automatically runs whenever you push a commit to 'test'
     tags:
       - 'v*'
   workflow_dispatch:
