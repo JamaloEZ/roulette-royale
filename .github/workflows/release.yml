@@ -2,9 +2,11 @@ name: Build Linux App
 
 on:
   push:
+    branches:
+      - test # Automatically runs whenever you push a commit to 'test'
     tags:
-      - 'v*' # Triggers whenever you push a version tag like v1.0.0
-  workflow_dispatch: # Lets you trigger a build manually from the GitHub Actions tab
+      - 'v*'
+  workflow_dispatch:
 
 jobs:
   build-linux:
