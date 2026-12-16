@@ -57,6 +57,28 @@ npx tauri dev      # dev mode with hot reload
 npx tauri build    # produces installers in src-tauri/target/release/bundle/
 ```
 
+### Linux installation
+
+Download the `.deb` or `.rpm` installer from the [latest Linux release](https://github.com/JamaloEZ/roulette-royale/releases/latest), then use the command for your distribution.
+
+#### Ubuntu or Linux Mint (`.deb`)
+
+```bash
+cd ~/Downloads
+curl -LO https://github.com/JamaloEZ/roulette-royale/releases/download/v1.0.0/Roulette.Royale_0.1.0_amd64.deb
+sudo apt install ./Roulette.Royale_0.1.0_amd64.deb
+```
+
+You can also double-click the downloaded `.deb` file and install it with your system's software installer.
+
+#### Fedora (`.rpm`)
+
+```bash
+cd ~/Downloads
+curl -LO https://github.com/JamaloEZ/roulette-royale/releases/download/v1.0.0/Roulette.Royale-0.1.0-1.x86_64.rpm
+sudo dnf install ./Roulette.Royale-0.1.0-1.x86_64.rpm
+```
+
 ### Other scripts
 
 ```bash
