@@ -1,6 +1,7 @@
 import type { BetKey, Bets, RouletteNumber, RoundResult } from '../../types/roulette';
 import { COLUMN_BET_KEYS, DOZEN_BET_KEYS, EVEN_MONEY_BET_KEYS } from '../../constants/rouletteData';
 import { NumberCell } from './NumberCell';
+import { ChipStack } from './ChipStack';
 import { OutsideBetCell } from './OutsideBetCell';
 
 /** Printed rows of the European layout, top to bottom. */
@@ -53,17 +54,35 @@ export function BettingTable({
   onPlace,
   onRemove,
 }: BettingTableProps) {
+  const zeroHighlight = highlightFor('num:0', lastRoundBets, result);
+
   return (
     <div className="brass-frame grid w-full grid-cols-[3rem_repeat(12,minmax(0,1fr))_3.5rem] gap-px overflow-hidden rounded-md bg-gradient-to-br from-brass-400/80 via-brass-600/80 to-brass-700/80 p-px shadow-[inset_0_2px_12px_rgba(0,0,0,0.5)]">
       {/* Zero — spans the whole table height */}
-      <NumberCell
-        number={0}
-        amount={bets['num:0'] ?? 0}
-        highlight={highlightFor('num:0', lastRoundBets, result)}
+      <button
+        type="button"
         disabled={disabled}
-        onPlace={onPlace}
-        onRemove={onRemove}
-      />
+        onClick={() => onPlace('num:0')}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          onRemove('num:0');
+        }}
+        className={`relative row-span-5 flex items-center justify-center bg-emerald-700 font-display text-2xl font-bold text-cream-100 ${
+          zeroHighlight === 'win'
+            ? 'ring-2 ring-gold-300 shadow-[0_0_18px_rgba(230,194,90,0.8)]'
+            : zeroHighlight === 'lose'
+              ? 'opacity-40 saturate-50'
+              : ''
+        } ${disabled ? 'cursor-not-allowed' : 'cursor-pointer hover:brightness-125 active:scale-95'}`}
+        aria-label="Bet on number 0"
+      >
+        0
+        {(bets['num:0'] ?? 0) > 0 && (
+          <span className="absolute bottom-1 flex justify-center">
+            <ChipStack amount={bets['num:0'] ?? 0} compact />
+          </span>
+        )}
+      </button>
 
       {/* Number grid + column (2:1) cells */}
       {NUMBER_ROWS.map((row, rowIndex) => (
