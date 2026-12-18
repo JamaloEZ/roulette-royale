@@ -81,6 +81,14 @@ describe('settleRound', () => {
     expect(s.winningKeys).toEqual(['num:8']);
   });
 
+  it('pays a straight bet on zero at 35:1 plus stake', () => {
+    const bets: Bets = { 'num:0': 25 };
+    const s = settleRound(bets, 0);
+    expect(s.payout).toBe(25 * (PAYOUT_MULTIPLIERS.straight + 1));
+    expect(s.totalStake).toBe(25);
+    expect(s.winningKeys).toEqual(['num:0']);
+  });
+
   it('returns zero payout when nothing wins', () => {
     const bets: Bets = { red: 25, 'num:7': 5 };
     const s = settleRound(bets, 8); // 8 is black

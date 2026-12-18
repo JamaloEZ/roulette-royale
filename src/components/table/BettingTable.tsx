@@ -56,9 +56,14 @@ export function BettingTable({
   return (
     <div className="brass-frame grid w-full grid-cols-[3rem_repeat(12,minmax(0,1fr))_3.5rem] gap-px overflow-hidden rounded-md bg-gradient-to-br from-brass-400/80 via-brass-600/80 to-brass-700/80 p-px shadow-[inset_0_2px_12px_rgba(0,0,0,0.5)]">
       {/* Zero — spans the whole table height */}
-      <div className="row-span-5 flex items-center justify-center bg-emerald-700 font-display text-2xl font-bold text-cream-100">
-        0
-      </div>
+      <NumberCell
+        number={0}
+        amount={bets['num:0'] ?? 0}
+        highlight={highlightFor('num:0', lastRoundBets, result)}
+        disabled={disabled}
+        onPlace={onPlace}
+        onRemove={onRemove}
+      />
 
       {/* Number grid + column (2:1) cells */}
       {NUMBER_ROWS.map((row, rowIndex) => (
